@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DataBridge</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #0B1F3A;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #102b4c;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 8px;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #00A86B;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        h2 {
+            color: #0B1F3A;
+        }
+
+        footer {
+            background: #0B1F3A;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>DataBridge</h1>
+    <p>Connecting Data. Powering Business.</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#register">Register</a>
+    <a href="#login">Login</a>
+    <a href="#dashboard">Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <section id="home" class="card">
+        <h2>Welcome to DataBridge</h2>
+        <p>Your wholesale data partner.</p>
+        <p>Access data bundles and grow your reseller business.</p>
+        <a href="#register"><button>Become a Reseller</button></a>
+        <a href="#login"><button>Reseller Login</button></a>
+    </section>
+
+    <section id="register" class="card">
+        <h2>Reseller Registration</h2>
+        <input type="text" placeholder="Full Name">
+        <input type="text" placeholder="Business Name">
+        <input type="email" placeholder="Email Address">
+        <input type="tel" placeholder="Phone Number">
+        <input type="password" placeholder="Create Password">
+        <button onclick="alert('Registration demo only. Backend connection will come later.')">
+            Submit Application
+        </button>
+    </section>
+
+    <section id="login" class="card">
+        <h2>Reseller Login</h2>
+        <input type="email" placeholder="Email Address">
+        <input type="password" placeholder="Password">
+        <button onclick="alert('Login will be connected to the backend later.')">
+            Login
+        </button>
+    </section>
+
+    <section id="dashboard" class="card">
+        <h2>Reseller Dashboard</h2>
+        <h3>Welcome, Reseller!</h3>
+        <p>Wallet Balance: GH₵0.00</p>
+        <button>Fund Wallet</button>
+
+        <h3>Buy Data</h3>
+        <select>
+            <option>Select Network</option>
+            <option>MTN</option>
+            <option>Telecel</option>
+            <option>AT</option>
+        </select>
+
+        <select>
+            <option>Select Data Bundle</option>
+            <option>1GB</option>
+            <option>2GB</option>
+            <option>5GB</option>
+            <option>10GB</option>
+        </select>
+
+        <input type="tel" placeholder="Recipient Phone Number">
+        <button onclick="alert('Data purchasing will be connected to a supplier later.')">
+            Purchase Data
+        </button>
+
+        <h3>Transaction History</h3>
+        <p>No transactions yet.</p>
+    </section>
+
+    <section id="admin" class="card">
+        <h2>Admin Dashboard</h2>
+        <p>Manage reseller applications.</p>
+        <p>Manage reseller accounts.</p>
+        <p>Monitor transactions.</p>
+        <p>Manage data bundle prices.</p>
+        <p>Monitor wallet deposits.</p>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 DataBridge. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
