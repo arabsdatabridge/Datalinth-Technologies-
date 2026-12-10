@@ -1,168 +1,683 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>DataBridge</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071d38">
+<title>Datalinth Technologies | Built for a Connected World</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #222;
-        }
+<style>
+:root {
+  --navy: #071d38;
+  --blue: #10365c;
+  --green: #16a36a;
+  --light: #f3f7fa;
+  --white: #ffffff;
+  --text: #26364a;
+  --muted: #718096;
+}
 
-        header {
-            background: #0B1F3A;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        nav {
-            background: #102b4c;
-            padding: 15px;
-            text-align: center;
-        }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.6;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 8px;
-        }
+header {
+  background: var(--navy);
+  color: white;
+  padding: 17px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-        .container {
-            padding: 20px;
-            max-width: 800px;
-            margin: auto;
-        }
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: .4px;
+}
 
-        .card {
-            background: white;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 10px;
-        }
+.logo span {
+  color: #35c98b;
+}
 
-        button {
-            background: #00A86B;
-            color: white;
-            border: none;
-            padding: 12px 18px;
-            border-radius: 5px;
-            margin: 5px;
-        }
+nav {
+  display: flex;
+  gap: 17px;
+  flex-wrap: wrap;
+}
 
-        input, select {
-            width: 95%;
-            padding: 12px;
-            margin: 8px 0;
-        }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
 
-        h2 {
-            color: #0B1F3A;
-        }
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: bold;
+}
 
-        footer {
-            background: #0B1F3A;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+.primary {
+  background: var(--green);
+  color: white;
+}
+
+.secondary {
+  background: white;
+  color: var(--navy);
+}
+
+.hero {
+  background: linear-gradient(120deg, #071d38, #124c70);
+  color: white;
+  padding: 85px 7%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero h1 span {
+  color: #36d398;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  color: #d9e7f0;
+}
+
+.hero button {
+  margin: 5px;
+}
+
+section {
+  padding: 55px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  color: var(--navy);
+  font-size: 27px;
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+.networks, .features, .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.card h3 {
+  color: var(--navy);
+  margin-bottom: 9px;
+}
+
+.network-card {
+  text-align: center;
+  border-bottom: 4px solid var(--green);
+}
+
+.network-card h3 {
+  font-size: 23px;
+}
+
+.cta {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.cta h2 {
+  margin-bottom: 12px;
+}
+
+.cta p {
+  margin-bottom: 20px;
+  color: #d6e3ed;
+}
+
+.page {
+  display: none;
+  min-height: 70vh;
+  padding: 45px 6%;
+}
+
+.page.active {
+  display: block;
+}
+
+.panel {
+  background: white;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 3px 18px rgba(0,0,0,.06);
+}
+
+.panel h2 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.panel > p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5dfe8;
+  border-radius: 6px;
+  font-size: 15px;
+  background: white;
+}
+
+.full {
+  width: 100%;
+}
+
+.notice {
+  background: #eaf8f1;
+  color: #176b48;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.dashboard {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.stat {
+  background: white;
+  border-radius: 9px;
+  padding: 22px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat h2 {
+  color: var(--navy);
+  margin-top: 8px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: white;
+  border-radius: 9px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px;
+  border-bottom: 1px solid #edf1f5;
+  font-size: 13px;
+}
+
+th {
+  color: var(--navy);
+}
+
+footer {
+  background: #041426;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #b8c6d3;
+}
+
+.small-link {
+  color: var(--green);
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  section {
+    padding: 45px 6%;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>DataBridge</h1>
-    <p>Connecting Data. Powering Business.</p>
+  <div class="logo">DATALINTH<span>.</span></div>
+
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#networks" onclick="showPage('home')">Networks</a>
+    <a href="#" onclick="showPage('register')">Become a Reseller</a>
+    <a href="#" onclick="showPage('login')">Login</a>
+  </nav>
 </header>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#register">Register</a>
-    <a href="#login">Login</a>
-    <a href="#dashboard">Dashboard</a>
-</nav>
+<!-- HOMEPAGE -->
+<main id="home" class="page active" style="padding:0">
 
-<div class="container">
+  <div class="hero">
+    <h1>Your Business.<br>
+      Your Bundles. <span>Your Growth.</span>
+    </h1>
 
-    <section id="home" class="card">
-        <h2>Welcome to DataBridge</h2>
-        <p>Your wholesale data partner.</p>
-        <p>Access data bundles and grow your reseller business.</p>
-        <a href="#register"><button>Become a Reseller</button></a>
-        <a href="#login"><button>Reseller Login</button></a>
-    </section>
+    <p>
+      Built for a Connected World. Access mobile data distribution
+      services through a platform designed to support resellers
+      and growing digital businesses.
+    </p>
 
-    <section id="register" class="card">
-        <h2>Reseller Registration</h2>
-        <input type="text" placeholder="Full Name">
-        <input type="text" placeholder="Business Name">
-        <input type="email" placeholder="Email Address">
-        <input type="tel" placeholder="Phone Number">
-        <input type="password" placeholder="Create Password">
-        <button onclick="alert('Registration demo only. Backend connection will come later.')">
-            Submit Application
-        </button>
-    </section>
+    <button class="primary" onclick="showPage('register')">
+      Become a Reseller
+    </button>
 
-    <section id="login" class="card">
-        <h2>Reseller Login</h2>
-        <input type="email" placeholder="Email Address">
-        <input type="password" placeholder="Password">
-        <button onclick="alert('Login will be connected to the backend later.')">
-            Login
-        </button>
-    </section>
+    <button class="secondary" onclick="showPage('login')">
+      Reseller Login
+    </button>
+  </div>
 
-    <section id="dashboard" class="card">
-        <h2>Reseller Dashboard</h2>
-        <h3>Welcome, Reseller!</h3>
-        <p>Wallet Balance: GH₵0.00</p>
-        <button>Fund Wallet</button>
+  <section id="networks">
+    <div class="section-title">
+      <h2>Supported Networks</h2>
+      <p>Choose from available mobile network options.</p>
+    </div>
 
-        <h3>Buy Data</h3>
-        <select>
-            <option>Select Network</option>
+    <div class="networks">
+      <div class="card network-card">
+        <h3>MTN</h3>
+        <p>Mobile data bundles</p>
+      </div>
+
+      <div class="card network-card">
+        <h3>Telecel</h3>
+        <p>Mobile data bundles</p>
+      </div>
+
+      <div class="card network-card">
+        <h3>AT</h3>
+        <p>Mobile data bundles</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Why Datalinth?</h2>
+      <p>A platform designed with resellers in mind.</p>
+    </div>
+
+    <div class="features">
+      <div class="card">
+        <h3>Easy Access</h3>
+        <p>A central platform for accessing available data bundles.</p>
+      </div>
+
+      <div class="card">
+        <h3>Reseller Dashboard</h3>
+        <p>Manage your account and monitor your transactions.</p>
+      </div>
+
+      <div class="card">
+        <h3>Transaction Records</h3>
+        <p>Keep track of your data purchase activities.</p>
+      </div>
+
+      <div class="card">
+        <h3>Business Growth</h3>
+        <p>Build and manage your own mobile data resale business.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>How It Works</h2>
+    </div>
+
+    <div class="steps">
+      <div class="card">
+        <h3>01. Register</h3>
+        <p>Submit an application to become a Datalinth reseller.</p>
+      </div>
+
+      <div class="card">
+        <h3>02. Get Approved</h3>
+        <p>Wait for the administrator to review your application.</p>
+      </div>
+
+      <div class="card">
+        <h3>03. Fund Your Wallet</h3>
+        <p>Add funds to your reseller account.</p>
+      </div>
+
+      <div class="card">
+        <h3>04. Buy Data</h3>
+        <p>Purchase available bundles for your customers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to Become a Reseller?</h2>
+    <p>Start your journey with Datalinth Technologies.</p>
+    <button class="primary" onclick="showPage('register')">
+      Apply Now
+    </button>
+  </section>
+
+</main>
+
+<!-- REGISTRATION -->
+<section id="register" class="page">
+  <div class="panel">
+    <h2>Reseller Registration</h2>
+    <p>Complete the form to apply for a reseller account.</p>
+
+    <div class="notice">
+      Applications are subject to administrator approval.
+    </div>
+
+    <form onsubmit="demoMessage(event, 'Your application has been submitted for demonstration.');">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Business Name</label>
+        <input type="text" placeholder="Enter your business name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="e.g. 0240000000" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" placeholder="Enter your location" required>
+      </div>
+
+      <div class="form-group">
+        <label>Create Password</label>
+        <input type="password" placeholder="Create a password" required>
+      </div>
+
+      <button class="primary full" type="submit">
+        Submit Application
+      </button>
+    </form>
+
+    <p style="margin-top:18px">
+      Already registered?
+      <a class="small-link" onclick="showPage('login')">Login here</a>
+    </p>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+  <div class="panel">
+    <h2>Reseller Login</h2>
+    <p>Access your reseller account.</p>
+
+    <form onsubmit="demoMessage(event, 'This is a demonstration login. Real account authentication is not yet connected.');">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" required>
+      </div>
+
+      <button class="primary full" type="submit">
+        Login
+      </button>
+    </form>
+
+    <p style="margin-top:18px">
+      New to Datalinth?
+      <a class="small-link" onclick="showPage('register')">Register here</a>
+    </p>
+  </div>
+</section>
+
+<!-- RESELLER DASHBOARD DEMO -->
+<section id="dashboard" class="page">
+  <div class="dashboard">
+    <h2>Reseller Dashboard</h2>
+    <p>Welcome to your Datalinth account.</p>
+
+    <div class="dashboard-grid">
+      <div class="stat">
+        <p>Wallet Balance</p>
+        <h2>GH₵ 0.00</h2>
+      </div>
+
+      <div class="stat">
+        <p>Total Transactions</p>
+        <h2>0</h2>
+      </div>
+
+      <div class="stat">
+        <p>Account Status</p>
+        <h2>Pending</h2>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Purchase Data</h2>
+
+      <form onsubmit="demoMessage(event, 'Data purchasing is not connected yet.');">
+        <div class="form-group">
+          <label>Select Network</label>
+          <select required>
+            <option value="">Choose a network</option>
             <option>MTN</option>
             <option>Telecel</option>
             <option>AT</option>
-        </select>
+          </select>
+        </div>
 
-        <select>
-            <option>Select Data Bundle</option>
+        <div class="form-group">
+          <label>Select Bundle</label>
+          <select required>
+            <option value="">Choose a bundle</option>
             <option>1GB</option>
             <option>2GB</option>
             <option>5GB</option>
             <option>10GB</option>
-        </select>
+          </select>
+        </div>
 
-        <input type="tel" placeholder="Recipient Phone Number">
-        <button onclick="alert('Data purchasing will be connected to a supplier later.')">
-            Purchase Data
+        <div class="form-group">
+          <label>Recipient Phone Number</label>
+          <input type="tel" placeholder="Enter recipient number" required>
+        </div>
+
+        <button class="primary full" type="submit">
+          Purchase Data
         </button>
+      </form>
+    </div>
 
-        <h3>Transaction History</h3>
-        <p>No transactions yet.</p>
-    </section>
+    <div class="table-wrap">
+      <h3>Recent Transactions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Network</th>
+            <th>Bundle</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4">No transactions available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-    <section id="admin" class="card">
-        <h2>Admin Dashboard</h2>
-        <p>Manage reseller applications.</p>
-        <p>Manage reseller accounts.</p>
-        <p>Monitor transactions.</p>
-        <p>Manage data bundle prices.</p>
-        <p>Monitor wallet deposits.</p>
-    </section>
+    <button class="primary" onclick="showPage('home')" style="margin-top:20px">
+      Return Home
+    </button>
+  </div>
+</section>
 
-</div>
+<!-- ADMIN DEMO -->
+<section id="admin" class="page">
+  <div class="dashboard">
+    <h2>Administrator Dashboard</h2>
+    <p>Platform management demonstration.</p>
+
+    <div class="dashboard-grid">
+      <div class="stat">
+        <p>Total Resellers</p>
+        <h2>0</h2>
+      </div>
+
+      <div class="stat">
+        <p>Pending Applications</p>
+        <h2>0</h2>
+      </div>
+
+      <div class="stat">
+        <p>Total Transactions</p>
+        <h2>0</h2>
+      </div>
+    </div>
+
+    <div class="notice">
+      This is a visual demonstration. No real reseller records
+      or account management functions are connected.
+    </div>
+
+    <button class="primary" onclick="showPage('home')">
+      Return Home
+    </button>
+  </div>
+</section>
 
 <footer>
-    <p>© 2026 DataBridge. All rights reserved.</p>
+  <div class="logo">DATALINTH<span>.</span></div>
+  <p>Built for a Connected World.</p>
+  <p style="margin-top:12px">
+    © 2026 Datalinth Technologies. All rights reserved.
+  </p>
 </footer>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+
+function demoMessage(event, message) {
+  event.preventDefault();
+  alert(message);
+}
+</script>
 
 </body>
 </html>
